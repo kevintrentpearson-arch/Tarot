@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tarot Reading</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="stars"></div>
+  <div class="container">
+    <header>
+      <h1>The Tarot Oracle</h1>
+      <p class="subtitle">Seek wisdom from the cards</p>
+    </header>
+
+    <section id="setup-section" class="card-panel">
+      <div class="form-group">
+        <label for="question">What is your question?</label>
+        <textarea id="question" placeholder="Ask the cards what you seek to know..." rows="3"></textarea>
+      </div>
+      <div class="form-group">
+        <label for="card-count">How many cards would you like to draw?</label>
+        <div class="count-controls">
+          <button id="dec" class="count-btn" aria-label="Decrease">&#8722;</button>
+          <span id="count-display">3</span>
+          <button id="inc" class="count-btn" aria-label="Increase">&#43;</button>
+        </div>
+        <p class="hint">1 – 10 cards</p>
+      </div>
+      <button id="draw-btn" class="primary-btn">Draw the Cards</button>
+    </section>
+
+    <section id="reading-section" class="hidden">
+      <div id="question-display" class="question-display"></div>
+      <div id="spread-label" class="spread-label"></div>
+      <div id="cards-area" class="cards-area"></div>
+      <div id="interpretation" class="interpretation hidden">
+        <h2>Your Reading</h2>
+        <div id="interpretation-text"></div>
+      </div>
+      <button id="reset-btn" class="secondary-btn">Ask Another Question</button>
+    </section>
+  </div>
+
+  <script src="tarot-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

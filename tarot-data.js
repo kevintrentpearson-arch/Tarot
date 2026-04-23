@@ -1,0 +1,298 @@
+// All 78 tarot cards with meanings and symbols
+const TAROT_DECK = [
+  // ── Major Arcana ──
+  {
+    name: "The Fool",
+    number: "0",
+    arcana: "Major",
+    symbol: "🃏",
+    keywords: ["beginnings", "spontaneity", "innocence", "adventure"],
+    upright: "New beginnings, leaps of faith, adventure, and open-hearted trust in the universe.",
+    reversed: "Recklessness, poor judgment, naivety, and failure to look before you leap.",
+    theme: "beginnings"
+  },
+  {
+    name: "The Magician",
+    number: "I",
+    arcana: "Major",
+    symbol: "⚡",
+    keywords: ["willpower", "skill", "manifestation", "action"],
+    upright: "Manifestation, resourcefulness, and the power to make things happen through focused will.",
+    reversed: "Manipulation, untapped potential, or using your skills for deceitful ends.",
+    theme: "power"
+  },
+  {
+    name: "The High Priestess",
+    number: "II",
+    arcana: "Major",
+    symbol: "🌙",
+    keywords: ["intuition", "mystery", "inner wisdom", "the subconscious"],
+    upright: "Trust your intuition. Hidden knowledge and deeper truths lie beneath the surface.",
+    reversed: "Secrets, withdrawal, and the danger of ignoring your inner voice.",
+    theme: "mystery"
+  },
+  {
+    name: "The Empress",
+    number: "III",
+    arcana: "Major",
+    symbol: "🌿",
+    keywords: ["fertility", "abundance", "nurturing", "nature"],
+    upright: "Abundance, fertility, creativity, and nurturing energy. Growth is all around you.",
+    reversed: "Smothering, dependence, or creative block. A need to reconnect with nature.",
+    theme: "abundance"
+  },
+  {
+    name: "The Emperor",
+    number: "IV",
+    arcana: "Major",
+    symbol: "👑",
+    keywords: ["authority", "structure", "stability", "leadership"],
+    upright: "Authority, structure, and the power of disciplined leadership to build lasting things.",
+    reversed: "Domination, rigidity, and excessive control that stifles those around you.",
+    theme: "authority"
+  },
+  {
+    name: "The Hierophant",
+    number: "V",
+    arcana: "Major",
+    symbol: "✝️",
+    keywords: ["tradition", "conformity", "spirituality", "institutions"],
+    upright: "Tradition, institutions, and finding wisdom through established spiritual or social structures.",
+    reversed: "Rebellion, subversiveness, and questioning the rules others impose on you.",
+    theme: "tradition"
+  },
+  {
+    name: "The Lovers",
+    number: "VI",
+    arcana: "Major",
+    symbol: "❤️",
+    keywords: ["love", "relationships", "choices", "alignment"],
+    upright: "Love, harmony, and a significant choice that must align with your deepest values.",
+    reversed: "Disharmony, imbalance, and a misalignment between your choices and your true self.",
+    theme: "love"
+  },
+  {
+    name: "The Chariot",
+    number: "VII",
+    arcana: "Major",
+    symbol: "🏆",
+    keywords: ["control", "willpower", "victory", "determination"],
+    upright: "Willpower, control, and the determination to overcome obstacles and achieve victory.",
+    reversed: "Lack of control, aggression, and obstacles that block your forward movement.",
+    theme: "victory"
+  },
+  {
+    name: "Strength",
+    number: "VIII",
+    arcana: "Major",
+    symbol: "🦁",
+    keywords: ["courage", "patience", "compassion", "inner strength"],
+    upright: "Inner strength, courage, and the ability to tame your impulses with patience and compassion.",
+    reversed: "Self-doubt, weakness, and an inability to harness your inner power.",
+    theme: "strength"
+  },
+  {
+    name: "The Hermit",
+    number: "IX",
+    arcana: "Major",
+    symbol: "🕯️",
+    keywords: ["introspection", "solitude", "guidance", "inner truth"],
+    upright: "Introspection, solitude, and the wisdom found by turning inward and seeking your own truth.",
+    reversed: "Isolation, loneliness, and the danger of withdrawing too much from the world.",
+    theme: "wisdom"
+  },
+  {
+    name: "Wheel of Fortune",
+    number: "X",
+    arcana: "Major",
+    symbol: "☸️",
+    keywords: ["luck", "cycles", "fate", "turning point"],
+    upright: "Good luck, a turning point in your fate, and the reminder that what goes around comes around.",
+    reversed: "Bad luck, resistance to change, and feeling trapped by the turns of fate.",
+    theme: "fate"
+  },
+  {
+    name: "Justice",
+    number: "XI",
+    arcana: "Major",
+    symbol: "⚖️",
+    keywords: ["fairness", "truth", "cause and effect", "clarity"],
+    upright: "Fairness, truth, and the karmic balance of cause and effect. What is just will prevail.",
+    reversed: "Unfairness, dishonesty, and an evasion of accountability for past actions.",
+    theme: "justice"
+  },
+  {
+    name: "The Hanged Man",
+    number: "XII",
+    arcana: "Major",
+    symbol: "🌀",
+    keywords: ["suspension", "surrender", "new perspective", "sacrifice"],
+    upright: "Pause, surrender, and a new perspective gained by letting go of control.",
+    reversed: "Stalling, martyrdom, and an unwillingness to make a necessary sacrifice.",
+    theme: "perspective"
+  },
+  {
+    name: "Death",
+    number: "XIII",
+    arcana: "Major",
+    symbol: "🌑",
+    keywords: ["transformation", "endings", "transition", "change"],
+    upright: "Endings and transformation — a necessary change that clears the way for new beginnings.",
+    reversed: "Resistance to change, stagnation, and clinging to what has already ended.",
+    theme: "transformation"
+  },
+  {
+    name: "Temperance",
+    number: "XIV",
+    arcana: "Major",
+    symbol: "🌊",
+    keywords: ["balance", "moderation", "patience", "purpose"],
+    upright: "Balance, moderation, and the patient blending of opposites into a higher harmony.",
+    reversed: "Imbalance, excess, and a lack of patience pulling you off your true path.",
+    theme: "balance"
+  },
+  {
+    name: "The Devil",
+    number: "XV",
+    arcana: "Major",
+    symbol: "🔗",
+    keywords: ["bondage", "materialism", "shadow", "addiction"],
+    upright: "Bondage, materialism, and the shadow self — you are more in control than you believe.",
+    reversed: "Release, freedom, and the reclaiming of power from an addiction or toxic bond.",
+    theme: "shadow"
+  },
+  {
+    name: "The Tower",
+    number: "XVI",
+    arcana: "Major",
+    symbol: "⚡",
+    keywords: ["upheaval", "chaos", "revelation", "disruption"],
+    upright: "Sudden upheaval, chaos, and a revelation that shatters false foundations.",
+    reversed: "Avoiding disaster, personal transformation, or the refusal to face necessary change.",
+    theme: "upheaval"
+  },
+  {
+    name: "The Star",
+    number: "XVII",
+    arcana: "Major",
+    symbol: "⭐",
+    keywords: ["hope", "faith", "inspiration", "renewal"],
+    upright: "Hope, faith, and the inspiring light that guides you toward renewal after hardship.",
+    reversed: "Despair, loss of faith, and feeling disconnected from the guiding light within you.",
+    theme: "hope"
+  },
+  {
+    name: "The Moon",
+    number: "XVIII",
+    arcana: "Major",
+    symbol: "🌕",
+    keywords: ["illusion", "fear", "the unconscious", "confusion"],
+    upright: "Illusion, fear, and the murky depths of the unconscious — trust your intuition through the dark.",
+    reversed: "Release of fear, repressed emotion, and clarity emerging from confusion.",
+    theme: "illusion"
+  },
+  {
+    name: "The Sun",
+    number: "XIX",
+    arcana: "Major",
+    symbol: "☀️",
+    keywords: ["joy", "success", "vitality", "positivity"],
+    upright: "Joy, success, and radiant vitality. This card brings warmth, clarity, and optimism.",
+    reversed: "Temporary depression, inner child wounds, or blocked positivity.",
+    theme: "joy"
+  },
+  {
+    name: "Judgement",
+    number: "XX",
+    arcana: "Major",
+    symbol: "📯",
+    keywords: ["reckoning", "absolution", "awakening", "reflection"],
+    upright: "Awakening, absolution, and the call to rise to your higher purpose after deep reflection.",
+    reversed: "Self-doubt, refusal of the call, and the danger of ignoring your inner reckoning.",
+    theme: "awakening"
+  },
+  {
+    name: "The World",
+    number: "XXI",
+    arcana: "Major",
+    symbol: "🌍",
+    keywords: ["completion", "integration", "accomplishment", "travel"],
+    upright: "Completion, integration, and the fulfillment of a long cycle. You have arrived.",
+    reversed: "Incompleteness, shortcuts, and a cycle not yet fully completed.",
+    theme: "completion"
+  },
+  // ── Wands ──
+  { name: "Ace of Wands",    number: "Ace", arcana: "Wands",  symbol: "🔥", keywords: ["inspiration","potential","creation","will"],        upright: "A burst of inspiration and creative potential. A new venture calls to you.", reversed: "Delays, creative block, and an idea that has not yet found its spark." },
+  { name: "Two of Wands",    number: "2",   arcana: "Wands",  symbol: "🌐", keywords: ["planning","progress","decisions","discovery"],      upright: "Long-term planning and the courage to step into unknown territory.", reversed: "Fear of the unknown, bad planning, and playing it too safe." },
+  { name: "Three of Wands",  number: "3",   arcana: "Wands",  symbol: "⛵", keywords: ["expansion","foresight","overseas","leadership"],    upright: "Expansion, foresight, and the early returns of a venture you launched.", reversed: "Delays, frustration, and plans not unfolding as expected." },
+  { name: "Four of Wands",   number: "4",   arcana: "Wands",  symbol: "🎉", keywords: ["celebration","harmony","homecoming","community"],   upright: "Celebration, harmony, and the joy of a milestone reached with those you love.", reversed: "Lack of support or unstable foundations beneath a celebration." },
+  { name: "Five of Wands",   number: "5",   arcana: "Wands",  symbol: "⚔️", keywords: ["conflict","competition","tension","diversity"],     upright: "Conflict, competition, and the creative tension of many opposing views.", reversed: "Avoiding conflict, inner tension, or a competition coming to an end." },
+  { name: "Six of Wands",    number: "6",   arcana: "Wands",  symbol: "🏅", keywords: ["victory","success","public recognition","pride"],   upright: "Victory, public recognition, and the pride of achieving your goals.", reversed: "Ego, fall from grace, and success that does not last." },
+  { name: "Seven of Wands",  number: "7",   arcana: "Wands",  symbol: "🛡️", keywords: ["challenge","perseverance","defense","conviction"],  upright: "Stand your ground. Perseverance and conviction will see you through the challenge.", reversed: "Giving up, overwhelmed by opposition, and wavering in your convictions." },
+  { name: "Eight of Wands",  number: "8",   arcana: "Wands",  symbol: "💫", keywords: ["speed","action","movement","clarity"],              upright: "Swift action, movement, and the rapid arrival of news or events.", reversed: "Delays, frustration, and scattered energy that lacks direction." },
+  { name: "Nine of Wands",   number: "9",   arcana: "Wands",  symbol: "🏹", keywords: ["resilience","courage","persistence","last stand"],  upright: "Resilience and the courage to push through despite exhaustion. You are almost there.", reversed: "Exhaustion, giving up, and an inability to move past old wounds." },
+  { name: "Ten of Wands",    number: "10",  arcana: "Wands",  symbol: "🪵", keywords: ["burden","responsibility","overload","duty"],        upright: "Heavy burdens and responsibilities. You are taking on too much — delegate.", reversed: "Releasing burden, finding shortcuts, and finally putting things down." },
+  { name: "Page of Wands",   number: "Page",arcana: "Wands",  symbol: "🌟", keywords: ["enthusiasm","exploration","discovery","free spirit"],upright: "Enthusiasm, exploration, and a message full of exciting creative energy.", reversed: "Lack of direction, immaturity, and creative energy without follow-through." },
+  { name: "Knight of Wands", number: "Knt", arcana: "Wands",  symbol: "🐴", keywords: ["action","adventure","confidence","impulsiveness"],  upright: "Bold action, adventure, and the confidence to charge forward fearlessly.", reversed: "Recklessness, impatience, and burning out before the goal is reached." },
+  { name: "Queen of Wands",  number: "Qn",  arcana: "Wands",  symbol: "🌻", keywords: ["courage","determination","charisma","warmth"],      upright: "Courage, charisma, and the warm determination of someone who knows their worth.", reversed: "Jealousy, insecurity, and a demanding or temperamental energy." },
+  { name: "King of Wands",   number: "Kg",  arcana: "Wands",  symbol: "🦅", keywords: ["vision","leadership","honor","entrepreneur"],       upright: "Visionary leadership, honor, and the entrepreneurial spirit that inspires others.", reversed: "Impulsiveness, arrogance, and a leader who has lost sight of their vision." },
+  // ── Cups ──
+  { name: "Ace of Cups",    number: "Ace", arcana: "Cups",  symbol: "💧", keywords: ["love","new relationships","intuition","compassion"],  upright: "An overflowing heart. New love, emotional beginnings, and deep compassion.", reversed: "Emotional loss, blocked feelings, or a heart not yet ready to open." },
+  { name: "Two of Cups",    number: "2",   arcana: "Cups",  symbol: "🤝", keywords: ["partnership","unity","attraction","connection"],      upright: "A beautiful partnership, deep connection, and the coming together of equals.", reversed: "Disharmony, broken bonds, and a relationship out of balance." },
+  { name: "Three of Cups",  number: "3",   arcana: "Cups",  symbol: "🥂", keywords: ["friendship","celebration","community","creativity"],  upright: "Friendship, celebration, and the joy of belonging to a loving community.", reversed: "Gossip, overindulgence, and superficial connections." },
+  { name: "Four of Cups",   number: "4",   arcana: "Cups",  symbol: "😔", keywords: ["apathy","contemplation","reevaluation","meditation"], upright: "Apathy and introspection — something is being offered to you but you are not seeing it.", reversed: "Motivation, clarity, and emerging from a period of withdrawal." },
+  { name: "Five of Cups",   number: "5",   arcana: "Cups",  symbol: "😢", keywords: ["loss","grief","regret","disappointment"],            upright: "Grief and loss. Focus not on what was spilled, but on what remains.", reversed: "Moving on, healing, and finding acceptance after loss." },
+  { name: "Six of Cups",    number: "6",   arcana: "Cups",  symbol: "🌼", keywords: ["nostalgia","childhood","innocence","reunion"],        upright: "Nostalgia, innocence, and the warmth of reunion with your past.", reversed: "Living in the past, naivety, and an inability to leave childhood wounds behind." },
+  { name: "Seven of Cups",  number: "7",   arcana: "Cups",  symbol: "🌈", keywords: ["choices","fantasy","illusion","wishful thinking"],   upright: "Choices abound, but beware fantasy. Ground yourself before deciding.", reversed: "Clarity, making a firm decision, and cutting through illusion." },
+  { name: "Eight of Cups",  number: "8",   arcana: "Cups",  symbol: "🌄", keywords: ["abandonment","withdrawal","moving on","searching"],   upright: "Walking away from what no longer serves you in search of something deeper.", reversed: "Fear of moving on, staying in an unfulfilling situation." },
+  { name: "Nine of Cups",   number: "9",   arcana: "Cups",  symbol: "😊", keywords: ["contentment","satisfaction","gratitude","wish fulfillment"], upright: "The wish card. Emotional contentment, satisfaction, and deep gratitude.", reversed: "Greed, dissatisfaction, and wishes fulfilled that bring hollow joy." },
+  { name: "Ten of Cups",    number: "10",  arcana: "Cups",  symbol: "🌈", keywords: ["divine love","bliss","harmony","family"],            upright: "Divine love, lasting harmony, and the deep bliss of a fulfilled emotional life.", reversed: "Broken family, misaligned values, and happiness that is only skin-deep." },
+  { name: "Page of Cups",   number: "Page",arcana: "Cups",  symbol: "🐟", keywords: ["creative opportunities","curiosity","compassion","messages"], upright: "An intuitive, gentle message. Let your imagination guide you.", reversed: "Emotional immaturity, escapism, and creative daydreaming without action." },
+  { name: "Knight of Cups", number: "Knt", arcana: "Cups",  symbol: "🏇", keywords: ["romance","charm","imagination","beauty"],            upright: "A romantic, idealistic messenger bringing a proposition or invitation.", reversed: "Moodiness, unrealistic expectations, and a romantic notion that deceives." },
+  { name: "Queen of Cups",  number: "Qn",  arcana: "Cups",  symbol: "🌺", keywords: ["compassion","calm","comfort","intuition"],           upright: "Deep compassion, calm intuition, and the nurturing wisdom of an open heart.", reversed: "Martyrdom, insecurity, and letting emotions overwhelm your judgement." },
+  { name: "King of Cups",   number: "Kg",  arcana: "Cups",  symbol: "🌊", keywords: ["emotional balance","compassion","diplomacy","wisdom"], upright: "Emotional balance, compassion, and the wisdom to hold space for others.", reversed: "Emotional manipulation, moodiness, and the misuse of empathic power." },
+  // ── Swords ──
+  { name: "Ace of Swords",    number: "Ace", arcana: "Swords", symbol: "⚔️", keywords: ["clarity","breakthrough","truth","communication"],   upright: "Clarity, breakthrough, and the sharp truth that cuts through confusion.", reversed: "Confusion, chaos, and a lack of clarity clouding your mind." },
+  { name: "Two of Swords",    number: "2",   arcana: "Swords", symbol: "🙈", keywords: ["difficult decisions","stalemate","blocked","denial"], upright: "A stalemate and difficult decision. You must face what you have been avoiding.", reversed: "Indecision broken, information comes to light, and the blindfold is removed." },
+  { name: "Three of Swords",  number: "3",   arcana: "Swords", symbol: "💔", keywords: ["heartbreak","sorrow","grief","betrayal"],            upright: "Heartbreak, sorrow, and grief that must be felt before healing can begin.", reversed: "Recovering from grief, forgiveness, and the slow mending of a broken heart." },
+  { name: "Four of Swords",   number: "4",   arcana: "Swords", symbol: "😴", keywords: ["rest","recovery","contemplation","recuperation"],    upright: "Rest, recovery, and the necessary stillness before returning to the fray.", reversed: "Restlessness, burnout, and an inability to find the rest you need." },
+  { name: "Five of Swords",   number: "5",   arcana: "Swords", symbol: "🗡️", keywords: ["conflict","defeat","winning at all costs","betrayal"],upright: "Conflict and a hollow victory — was it worth the cost of winning this way?", reversed: "Reconciliation, moving past conflict, and choosing peace over pride." },
+  { name: "Six of Swords",    number: "6",   arcana: "Swords", symbol: "⛵", keywords: ["transition","moving on","rite of passage","travel"],  upright: "Transition, moving on, and the calmer waters that await after turbulence.", reversed: "Stuck in transition, emotional baggage, and an inability to move on." },
+  { name: "Seven of Swords",  number: "7",   arcana: "Swords", symbol: "🤫", keywords: ["deception","strategy","sneakiness","cunning"],       upright: "Deception, strategy, and the feeling that someone — perhaps you — is not being fully honest.", reversed: "Imposter syndrome, coming clean, and confession after deception." },
+  { name: "Eight of Swords",  number: "8",   arcana: "Swords", symbol: "🔒", keywords: ["restriction","imprisonment","victim","helplessness"], upright: "Self-imposed restriction and the feeling of being trapped — but the bonds are looser than they seem.", reversed: "Freedom, releasing self-limiting beliefs, and finally seeing a way out." },
+  { name: "Nine of Swords",   number: "9",   arcana: "Swords", symbol: "😰", keywords: ["anxiety","fear","nightmares","worry"],               upright: "Anxiety, fear, and the nightmares of the mind. You are your own worst enemy here.", reversed: "Hope, reaching out, and anxiety beginning to ease." },
+  { name: "Ten of Swords",    number: "10",  arcana: "Swords", symbol: "💀", keywords: ["painful endings","crisis","defeat","rock bottom"],    upright: "A painful ending and hitting rock bottom — but the dawn always follows the darkest night.", reversed: "Recovery, resisting an inevitable end, and the first steps back up." },
+  { name: "Page of Swords",   number: "Page",arcana: "Swords", symbol: "📰", keywords: ["curiosity","restlessness","news","vigilance"],       upright: "Curious, vigilant, and eager — a message or new idea demands your attention.", reversed: "Gossip, manipulation, and ideas without the follow-through to make them real." },
+  { name: "Knight of Swords", number: "Knt", arcana: "Swords", symbol: "🌪️", keywords: ["ambition","action","driven","quick thinking"],       upright: "Ambitious, fast-moving, and decisive — charge ahead, but think before you act.", reversed: "Reckless, arrogant, and so fast-moving that important details are missed." },
+  { name: "Queen of Swords",  number: "Qn",  arcana: "Swords", symbol: "🦉", keywords: ["clarity","honesty","independence","direct communication"],upright: "Sharp clarity, honesty, and the direct wisdom of someone who has been through much.", reversed: "Cruelty, pessimism, and a coldness that cuts deeper than intended." },
+  { name: "King of Swords",   number: "Kg",  arcana: "Swords", symbol: "🧊", keywords: ["authority","truth","logic","power"],                  upright: "Authority, truth, and the intellectual power to decide with clarity and fairness.", reversed: "Abuse of power, manipulation, and a cold intellect divorced from compassion." },
+  // ── Pentacles ──
+  { name: "Ace of Pentacles",    number: "Ace", arcana: "Pentacles", symbol: "💎", keywords: ["opportunity","prosperity","abundance","beginnings"], upright: "A new financial or material opportunity. Abundance is ready to manifest.", reversed: "Lost opportunity, lack of planning, and a chance at prosperity squandered." },
+  { name: "Two of Pentacles",    number: "2",   arcana: "Pentacles", symbol: "♻️", keywords: ["balance","adaptation","time management","juggling"], upright: "Juggling priorities with adaptability and a sense of playful balance.", reversed: "Overwhelm, disorganization, and losing your balance under too many demands." },
+  { name: "Three of Pentacles",  number: "3",   arcana: "Pentacles", symbol: "🏗️", keywords: ["teamwork","collaboration","skill","implementation"], upright: "Collaboration, skill, and the satisfaction of building something meaningful together.", reversed: "Lack of teamwork, disrespect for skills, and poor workmanship." },
+  { name: "Four of Pentacles",   number: "4",   arcana: "Pentacles", symbol: "💰", keywords: ["security","control","possessiveness","scarcity"],    upright: "Security and stability, but beware of clinging too tightly to what you have.", reversed: "Releasing control, generosity, and letting go of a scarcity mindset." },
+  { name: "Five of Pentacles",   number: "5",   arcana: "Pentacles", symbol: "❄️", keywords: ["poverty","hardship","isolation","ill health"],        upright: "Hardship and material struggle — help is available if you are willing to ask.", reversed: "Recovery, improvement of finances, and emerging from a difficult period." },
+  { name: "Six of Pentacles",    number: "6",   arcana: "Pentacles", symbol: "🤲", keywords: ["generosity","charity","giving","sharing wealth"],      upright: "Generosity, giving, and the rewarding balance between giving and receiving.", reversed: "Debt, selfishness, and the strings attached to gifts or charity." },
+  { name: "Seven of Pentacles",  number: "7",   arcana: "Pentacles", symbol: "🌱", keywords: ["patience","investment","long-term view","profit"],     upright: "Patience and the long-term investment of effort. Your work is growing.", reversed: "Impatience, lack of reward, and questioning whether the effort is worth it." },
+  { name: "Eight of Pentacles",  number: "8",   arcana: "Pentacles", symbol: "🔨", keywords: ["diligence","mastery","skill development","craftsmanship"],upright: "Diligence, mastery, and the satisfying refinement of your craft through hard work.", reversed: "Perfectionism, lack of quality, and going through the motions without heart." },
+  { name: "Nine of Pentacles",   number: "9",   arcana: "Pentacles", symbol: "🌿", keywords: ["abundance","luxury","self-reliance","gratitude"],       upright: "Independence, abundance, and the quiet luxury of a life you have built yourself.", reversed: "Working too hard, financial setbacks, and a hollow feeling beneath material success." },
+  { name: "Ten of Pentacles",    number: "10",  arcana: "Pentacles", symbol: "🏡", keywords: ["wealth","family","legacy","permanence"],               upright: "Lasting wealth, family, and a legacy that will be passed down through generations.", reversed: "Family disputes, financial failure, and the crumbling of long-term security." },
+  { name: "Page of Pentacles",   number: "Page",arcana: "Pentacles", symbol: "📚", keywords: ["opportunity","ambition","diligence","growth"],          upright: "An eager, studious energy. A new opportunity to learn and grow materially or practically.", reversed: "Procrastination, laziness, and a failure to follow through on promising plans." },
+  { name: "Knight of Pentacles", number: "Knt", arcana: "Pentacles", symbol: "🐂", keywords: ["routine","efficiency","conservatism","hard work"],      upright: "Steady, hard-working, and methodical. Slow and sure wins the race.", reversed: "Boredom, stagnation, and a stubbornness that resists all change." },
+  { name: "Queen of Pentacles",  number: "Qn",  arcana: "Pentacles", symbol: "🌷", keywords: ["practicality","comfort","financial security","nurturing"],upright: "Nurturing, practical, and resourceful — someone who creates abundance and comfort for all.", reversed: "Self-neglect, financial worry, and putting everyone's needs above your own." },
+  { name: "King of Pentacles",   number: "Kg",  arcana: "Pentacles", symbol: "🏦", keywords: ["abundance","security","ambition","discipline"],         upright: "Abundance, discipline, and the steady authority of someone who has mastered the material world.", reversed: "Corruption, greed, and becoming so focused on wealth that all else is lost." }
+];
+
+// Spread position names for different card counts
+const SPREAD_NAMES = {
+  1: { name: "Single Card Draw", positions: ["Your Card"] },
+  2: { name: "Two-Card Spread",  positions: ["Situation", "Advice"] },
+  3: { name: "Past-Present-Future", positions: ["Past", "Present", "Future"] },
+  4: { name: "Four-Card Spread", positions: ["Situation", "Challenge", "Advice", "Outcome"] },
+  5: { name: "Five-Card Cross",  positions: ["Past", "Present", "Future", "Unconscious", "Advice"] },
+  6: { name: "Six-Card Spread",  positions: ["Past", "Present", "Future", "Foundation", "Challenge", "Outcome"] },
+  7: { name: "Seven-Card Horseshoe", positions: ["Past","Present","Future","Foundation","Obstacles","External","Outcome"] },
+  8: { name: "Eight-Card Spread", positions: ["Situation","Inner Self","External","Hopes/Fears","Past","Present","Future","Outcome"] },
+  9: { name: "Nine-Card Spread",  positions: ["Past","Present","Future","Foundation","Challenge","Attitude","External","Hopes","Outcome"] },
+  10: { name: "Celtic Cross (10 Cards)", positions: ["Situation","Challenge","Foundation","Recent Past","Crown","Near Future","Self","External","Hopes/Fears","Outcome"] }
+};
