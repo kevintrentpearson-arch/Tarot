@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>What's Your Drag Name? — A Highly Scientific Quiz</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background: #0e0618;
+            min-height: 100vh;
+            font-family: Georgia, 'Times New Roman', serif;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* Animated background stars */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image:
+                radial-gradient(1px 1px at 10% 15%, rgba(255,215,0,0.6) 0%, transparent 100%),
+                radial-gradient(1px 1px at 30% 60%, rgba(255,107,157,0.5) 0%, transparent 100%),
+                radial-gradient(1px 1px at 50% 25%, rgba(196,77,255,0.5) 0%, transparent 100%),
+                radial-gradient(1px 1px at 70% 80%, rgba(255,215,0,0.4) 0%, transparent 100%),
+                radial-gradient(1px 1px at 85% 40%, rgba(0,212,170,0.5) 0%, transparent 100%),
+                radial-gradient(2px 2px at 20% 90%, rgba(255,215,0,0.7) 0%, transparent 100%),
+                radial-gradient(2px 2px at 60% 10%, rgba(255,107,157,0.6) 0%, transparent 100%),
+                radial-gradient(2px 2px at 90% 70%, rgba(196,77,255,0.6) 0%, transparent 100%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .page-wrap {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ── HERO ── */
+        .hero {
+            text-align: center;
+            padding: 60px 20px 30px;
+        }
+
+        .crown-row {
+            font-size: 2rem;
+            letter-spacing: 12px;
+            margin-bottom: 18px;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.2rem, 7vw, 4rem);
+            font-style: italic;
+            background: linear-gradient(90deg, #ffd700, #ff6b9d, #c44dff, #00d4aa, #ffd700);
+            background-size: 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: shimmer 4s linear infinite;
+            line-height: 1.2;
+            margin-bottom: 12px;
+        }
+
+        @keyframes shimmer {
+            0%   { background-position: 0%; }
+            100% { background-position: 300%; }
+        }
+
+        .hero-sub {
+            color: #c4a0e8;
+            font-style: italic;
+            font-size: 1.05rem;
+            max-width: 480px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* ── QUIZ CONTAINER ── */
+        .quiz-container {
+            max-width: 680px;
+            margin: 0 auto;
+            padding: 10px 20px 60px;
+        }
+
+        /* ── QUESTION CARDS ── */
+        .q-block {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 18px;
+            padding: 26px;
+            margin-bottom: 18px;
+            transition: border-color 0.3s, transform 0.2s;
+        }
+
+        .q-block:focus-within {
+            border-color: rgba(255, 107, 157, 0.5);
+            transform: translateY(-2px);
+        }
+
+        .q-number {
+            font-size: 0.7rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #ff6b9d;
+            margin-bottom: 7px;
+        }
+
+        .q-text {
+            font-size: 1.15rem;
+            font-weight: bold;
+            color: #fff;
+            margin-bottom: 5px;
+        }
+
+        .q-note {
+            font-size: 0.85rem;
+            color: #9070c0;
+            font-style: italic;
+            margin-bottom: 16px;
+            line-height: 1.5;
+        }
+
+        select, input[type="text"] {
+            width: 100%;
+            padding: 13px 16px;
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            color: #fff;
+            font-size: 1rem;
+            font-family: inherit;
+            cursor: pointer;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        select {
+            appearance: none;
+            -webkit-appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='%23c4a0e8'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 12px center;
+        }
+
+        select option {
+            background: #1e0d38;
+            color: #fff;
+        }
+
+        select:focus, input[type="text"]:focus {
+            outline: none;
+            border-color: #ff6b9d;
+            box-shadow: 0 0 0 3px rgba(255, 107, 157, 0.15);
+        }
+
+        .q-block.error select,
+        .q-block.error input {
+            border-color: #ff4d4d;
+            animation: shake 0.4s ease;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%       { transform: translateX(-8px); }
+            40%       { transform: translateX(8px); }
+            60%       { transform: translateX(-5px); }
+            80%       { transform: translateX(5px); }
+        }
+
+        /* ── REVEAL BUTTON ── */
+        .reveal-btn {
+            width: 100%;
+            padding: 19px;
+            font-size: 1.3rem;
+            font-family: inherit;
+            font-style: italic;
+            font-weight: bold;
+            background: linear-gradient(135deg, #ff6b9d 0%, #c44dff 50%, #ff6b9d 100%);
+            background-size: 200%;
+            border: none;
+            border-radius: 50px;
+            color: white;
+            cursor: pointer;
+            letter-spacing: 1px;
+            margin: 8px 0 30px;
+            transition: transform 0.15s, box-shadow 0.2s, background-position 0.4s;
+            text-shadow: 0 1px 4px rgba(0,0,0,0.35);
+            animation: btnPulse 3s ease-in-out infinite;
+        }
+
+        @keyframes btnPulse {
+            0%, 100% { box-shadow: 0 0 20px rgba(255, 107, 157, 0.3); }
+            50%       { box-shadow: 0 0 40px rgba(196, 77, 255, 0.5); }
+        }
+
+        .reveal-btn:hover {
+            transform: scale(1.02);
+            background-position: right center;
+        }
+
+        .reveal-btn:active { transform: scale(0.97); }
+
+        /* ── RESULT ── */
+        .result-section {
+            display: none;
+            text-align: center;
+            padding: 45px 28px 35px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 215, 0, 0.25);
+            border-radius: 22px;
+            margin-bottom: 30px;
+        }
+
+        .result-section.visible {
+            display: block;
+            animation: popIn 0.55s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes popIn {
+            from { opacity: 0; transform: scale(0.85) translateY(30px); }
+            to   { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .result-eyebrow {
+            font-size: 0.75rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: #ffd700;
+            margin-bottom: 18px;
+        }
+
+        .result-name {
+            font-size: clamp(2rem, 8vw, 3.8rem);
+            font-style: italic;
+            background: linear-gradient(90deg, #ffd700, #ff6b9d, #c44dff, #00d4aa, #ffd700);
+            background-size: 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: shimmer 3s linear infinite;
+            line-height: 1.25;
+            margin-bottom: 22px;
+            word-break: break-word;
+        }
+
+        .result-bio {
+            font-size: 1rem;
+            color: #c4a0e8;
+            font-style: italic;
+            max-width: 480px;
+            margin: 0 auto 28px;
+            line-height: 1.7;
+        }
+
+        .tagline-box {
+            display: inline-block;
+            background: rgba(255, 215, 0, 0.1);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            border-radius: 10px;
+            padding: 12px 22px;
+            font-size: 0.95rem;
+            color: #ffd700;
+            font-style: italic;
+            margin-bottom: 28px;
+            max-width: 480px;
+        }
+
+        .tagline-box::before {
+            content: '"';
+            font-size: 1.4rem;
+            vertical-align: -0.1em;
+            margin-right: 4px;
+        }
+
+        .tagline-box::after {
+            content: '"';
+            font-size: 1.4rem;
+            vertical-align: -0.1em;
+            margin-left: 4px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            text-align: left;
+            margin-bottom: 24px;
+        }
+
+        @media (max-width: 420px) {
+            .stats-grid { grid-template-columns: 1fr; }
+        }
+
+        .stat-item {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 13px 16px;
+        }
+
+        .stat-label {
+            font-size: 0.65rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #ff6b9d;
+            margin-bottom: 5px;
+        }
+
+        .stat-value {
+            font-size: 0.95rem;
+            color: #e0d0ff;
+        }
+
+        .retry-btn {
+            background: transparent;
+            border: 1px solid rgba(255,255,255,0.2);
+            color: #9070c0;
+            padding: 10px 26px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.85rem;
+            font-style: italic;
+            transition: border-color 0.2s, color 0.2s;
+        }
+
+        .retry-btn:hover {
+            border-color: #ff6b9d;
+            color: #ff6b9d;
+        }
+
+        /* ── SPARKLES ── */
+        .sparkle {
+            position: fixed;
+            pointer-events: none;
+            animation: floatUp 1.8s ease-out forwards;
+            z-index: 9999;
+            font-size: 1.4rem;
+            line-height: 1;
+            user-select: none;
+        }
+
+        @keyframes floatUp {
+            0%   { opacity: 1; transform: translateY(0) rotate(0deg) scale(1); }
+            100% { opacity: 0; transform: translateY(-220px) rotate(400deg) scale(0.2); }
+        }
+
+        /* ── DISCLAIMER ── */
+        .disclaimer {
+            text-align: center;
+            color: #4a2d80;
+            font-size: 0.78rem;
+            padding-bottom: 50px;
+            font-style: italic;
+            line-height: 1.6;
+        }
+
+        /* ── DIVIDER ── */
+        .divider {
+            text-align: center;
+            font-size: 1.1rem;
+            letter-spacing: 10px;
+            color: rgba(255,255,255,0.15);
+            margin: 6px 0 22px;
+        }
+    </style>
+</head>
+<body>
+<div class="page-wrap">
+
+    <div class="hero">
+        <div class="crown-row">👑 ✨ 💅 ✨ 👑</div>
+        <h1>What's Your Drag Name?</h1>
+        <p class="hero-sub">
+            A fully certified, peer-reviewed, and absolutely made-up quiz
+            to reveal the legendary queen lurking inside you.
+        </p>
+    </div>
+
+    <div class="quiz-container">
+        <div class="divider">— ✦ —</div>
+
+        <div id="quiz-form">
+
+            <!-- Q1: Birth Month -->
+            <div class="q-block" id="block-q1">
+                <div class="q-number">Question 01 of 04</div>
+                <div class="q-text">What month were you born in?</div>
+                <div class="q-note">
+                    Your birth month determines your drag first name. The stars chose this.
+                    You had no say in the matter. Neither did we.
+                </div>
+                <select id="q1">
+                    <option value="">— Select your birth month —</option>
+                    <option value="0">January — The Capricorn Winter Queen</option>
+                    <option value="1">February — The Valentine's Day Survivor</option>
+                    <option value="2">March — The Spring Awakening</option>
+                    <option value="3">April — The Showers Bringer</option>
+                    <option value="4">May — The Floral Empress</option>
+                    <option value="5">June — The Pride Baby</option>
+                    <option value="6">July — The Summer Scorcher</option>
+                    <option value="7">August — The Chaos Agent</option>
+                    <option value="8">September — The Autumn Arrival</option>
+                    <option value="9">October — The Spooky Season Spawn</option>
+                    <option value="10">November — The Sweater Weather Specter</option>
+                    <option value="11">December — The Holiday Nightmare</option>
+                </select>
+            </div>
+
+            <!-- Q2: Pet Initial -->
+            <div class="q-block" id="block-q2">
+                <div class="q-number">Question 02 of 04</div>
+                <div class="q-text">First letter of your childhood pet's name?</div>
+                <div class="q-note">
+                    No pet? Use your imaginary friend. Still nothing? Your houseplant qualifies.
+                    If you've never had anything to care for, use the letter F for "Fine, I'm emotionally available now."
+                </div>
+                <input type="text" id="q2" placeholder="One letter, darling…" maxlength="1" autocomplete="off">
+            </div>
+
+            <!-- Q3: Party Personality -->
+            <div class="q-block" id="block-q3">
+                <div class="q-number">Question 03 of 04</div>
+                <div class="q-text">How would your friends describe you at a party?</div>
+                <div class="q-note">
+                    Be ruthlessly honest. This determines your official drag title,
+                    which you will use forever and on all legal documents.
+                </div>
+                <select id="q3">
+                    <option value="">— Select your social mode —</option>
+                    <option value="0">"They are literally on top of the table right now."</option>
+                    <option value="1">"Who? Oh, they're in the corner with someone's dog."</option>
+                    <option value="2">"They've cried twice and it's only 8pm."</option>
+                    <option value="3">"They've been talking about their ex for 45 minutes."</option>
+                    <option value="4">"I can't find them — they left with a stranger."</option>
+                    <option value="5">"They arrived, gave a speech, and left."</option>
+                    <option value="6">"They brought a charcuterie board and won't shut up about it."</option>
+                    <option value="7">"They're refereeing drama that has nothing to do with them."</option>
+                </select>
+            </div>
+
+            <!-- Q4: Signature Drink -->
+            <div class="q-block" id="block-q4">
+                <div class="q-number">Question 04 of 04</div>
+                <div class="q-text">What's your signature drink?</div>
+                <div class="q-note">
+                    This reveals your official drag tagline — the one sentence your
+                    fans will quote at you for the rest of your life. Choose wisely.
+                </div>
+                <select id="q4">
+                    <option value="">— Pour yourself into this question —</option>
+                    <option value="0">Vodka soda (I'm clean, I'm classic, I'm lying)</option>
+                    <option value="1">Wine (the bottle, obviously — why are you asking)</option>
+                    <option value="2">Tequila (zero good decisions have followed)</option>
+                    <option value="3">Espresso martini (sleep is for the unpublished)</option>
+                    <option value="4">Aperol Spritz (I have opinions about sunsets)</option>
+                    <option value="5">Whatever's free (resourceful queen behavior)</option>
+                    <option value="6">Water (I am hydrated and I am superior)</option>
+                    <option value="7">I don't drink (sober icon, unmatched energy, respect)</option>
+                </select>
+            </div>
+
+            <button class="reveal-btn" onclick="generateName()">
+                ✨ Reveal My Drag Destiny ✨
+            </button>
+
+        </div><!-- /#quiz-form -->
+
+        <!-- ── RESULT ── -->
+        <div class="result-section" id="result">
+            <div class="result-eyebrow">⭐ Your Drag Name Is ⭐</div>
+            <div class="result-name" id="result-name"></div>
+            <div class="result-bio" id="result-bio"></div>
+            <div class="tagline-box" id="result-tagline"></div>
+            <div class="stats-grid" id="result-stats"></div>
+            <button class="retry-btn" onclick="resetQuiz()">
+                Take the quiz again (my name couldn't possibly be that)
+            </button>
+        </div>
+
+        <p class="disclaimer">
+            No drag performers were consulted, bothered, or paid during the production of this quiz.<br>
+            Any resemblance to real working queens is a coincidence and also a compliment.<br>
+            Results are legally binding in the sovereign nation of Fabulousness.<br>
+            Side effects include: confidence, glitter dependency, and an urge to own more wigs.
+        </p>
+    </div>
+</div>
+
+<script>
+    const FIRST_NAMES = [
+        "Crystal",    // Jan
+        "Valentina",  // Feb
+        "Emeralda",   // Mar
+        "Bambi",      // Apr
+        "Destiny",    // May
+        "Roxanne",    // Jun
+        "Vivienne",   // Jul
+        "Candy",      // Aug
+        "Duchess",    // Sep
+        "Morticia",   // Oct
+        "Champagne",  // Nov
+        "Holly"       // Dec
+    ];
+
+    const LAST_NAMES = [
+        ["AB", "Bottoms"],
+        ["CD", "DeLicious"],
+        ["EF", "Fabula"],
+        ["GH", "Von Glamour"],
+        ["IJ", "La'Joie"],
+        ["KL", "LaCreme"],
+        ["MN", "McNasty"],
+        ["OP", "Pageant"],
+        ["QR", "Royale"],
+        ["ST", "Sparklebottom"],
+        ["UV", "Velveeta"],
+        ["WX", "Winterbottom"],
+        ["YZ", "Zaza"],
+    ];
+
+    const TITLES = [
+        "The Legendary",   // 0 – table dancer
+        "Dame",            // 1 – corner introvert
+        "Emotional",       // 2 – crier
+        "Countess",        // 3 – ex-monologue
+        "The Mysterious",  // 4 – disappeared
+        "Her Excellency",  // 5 – made a speech
+        "Judge",           // 6 – charcuterie
+        "Referee"          // 7 – drama watcher
+    ];
+
+    const TAGLINES = [
+        "Shaken, not stirred, and definitely not sober.",
+        "She's aging like a fine Merlot. Horizontally.",
+        "She'll make you regret the night before AND the morning after.",
+        "Caffeinated. Dangerous. Unavoidable.",
+        "She only exists during golden hour.",
+        "Free drinks. Paid performances.",
+        "Hydrated. Moisturized. Unbothered. Thriving.",
+        "100% that bitch. 0% of the hangover."
+    ];
+
+    const BIOS = [
+        // 0 – The Legendary (table dancer)
+        "An unstoppable force of nature. Every room she enters becomes a stage and every exit becomes a standing ovation. She once lipsynced to an HVAC system and won. Unanimously.",
+        // 1 – Dame (corner introvert)
+        "Mysterious. Aloof. Probably the most interesting person at the party and everyone knows it, including her. Her drag is giving 'I did not come here for you, and yet here we are.'",
+        // 2 – Emotional (crier)
+        "She FEELS everything at concert-hall volume and she will perform it for you whether you asked or not. Her show is one long emotional arc with three key changes and an encore sob.",
+        // 3 – Countess (ex monologue)
+        "Every number is about her ex. Every costume is also about her ex. The ex has filed paperwork. The show continues regardless because art must be free and so must she.",
+        // 4 – The Mysterious (disappeared)
+        "She materializes. She slays. She vanishes without paying her tab. No one knows her real name, her address, or whether she is a ghost. The uncertainty is part of the look.",
+        // 5 – Her Excellency (speech and leave)
+        "Efficiency is her artform. Three minutes onstage, fifteen minutes accepting imaginary awards in the parking lot, gone before you can tip her. She is not here for long. She is here for good.",
+        // 6 – Judge (charcuterie)
+        "She has opinions about everything — your outfit, your choices, your brie placement. She brought a charcuterie board to a drag show and she would like you to know about the provenance of each meat.",
+        // 7 – Referee (drama watcher)
+        "She arrived neutral and left with two new enemies, a best friend, and a role in an argument that started before she was born. This queen doesn't create drama — she just happens to be its natural habitat."
+    ];
+
+    function getLastName(raw) {
+        const letter = (raw || "F").trim().toUpperCase().charAt(0);
+        if (letter < "A" || letter > "Z") return "Fantasia";
+        for (const [keys, name] of LAST_NAMES) {
+            if (keys.includes(letter)) return name;
+        }
+        return "Fantasia";
+    }
+
+    function generateName() {
+        const q1 = document.getElementById("q1").value;
+        const q2 = document.getElementById("q2").value.trim();
+        const q3 = document.getElementById("q3").value;
+        const q4 = document.getElementById("q4").value;
+
+        // Validate required selects
+        let hasError = false;
+        [["q1","block-q1"],["q3","block-q3"],["q4","block-q4"]].forEach(([id, blockId]) => {
+            const block = document.getElementById(blockId);
+            const el = document.getElementById(id);
+            if (!el.value) {
+                block.classList.add("error");
+                hasError = true;
+                setTimeout(() => block.classList.remove("error"), 600);
+            }
+        });
+        if (hasError) return;
+
+        const firstName  = FIRST_NAMES[parseInt(q1)];
+        const lastName   = getLastName(q2 || "F");
+        const titleIndex = parseInt(q3);
+        const drinkIndex = parseInt(q4);
+
+        const title    = TITLES[titleIndex];
+        const tagline  = TAGLINES[drinkIndex];
+        const bio      = BIOS[titleIndex];
+        const fullName = `${title} ${firstName} ${lastName}`;
+
+        document.getElementById("result-name").textContent    = fullName;
+        document.getElementById("result-bio").textContent     = bio;
+        document.getElementById("result-tagline").textContent = tagline;
+
+        document.getElementById("result-stats").innerHTML = `
+            <div class="stat-item">
+                <div class="stat-label">Drag First Name</div>
+                <div class="stat-value">${firstName}</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-label">Drag Last Name</div>
+                <div class="stat-value">${lastName}</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-label">Official Title</div>
+                <div class="stat-value">${title}</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-label">Name Origin Story</div>
+                <div class="stat-value" style="font-size:0.82rem;color:#9070c0;">
+                    Birth month + pet initial "${(q2||"F").toUpperCase().charAt(0)}" + your tragic party behaviour
+                </div>
+            </div>
+        `;
+
+        const result = document.getElementById("result");
+        result.classList.add("visible");
+        result.scrollIntoView({ behavior: "smooth", block: "start" });
+        launchSparkles();
+    }
+
+    function launchSparkles() {
+        const pool = ["✨","👑","💅","💎","🌟","💫","🦋","🌸","🎀","💖","⭐","🪩"];
+        for (let i = 0; i < 28; i++) {
+            setTimeout(() => {
+                const el = document.createElement("span");
+                el.className = "sparkle";
+                el.textContent = pool[Math.floor(Math.random() * pool.length)];
+                el.style.left  = (Math.random() * (window.innerWidth - 40)) + "px";
+                el.style.top   = (Math.random() * (window.innerHeight * 0.85) + window.innerHeight * 0.05) + "px";
+                el.style.animationDuration = (1.2 + Math.random() * 1) + "s";
+                document.body.appendChild(el);
+                setTimeout(() => el.remove(), 2400);
+            }, i * 60);
+        }
+    }
+
+    function resetQuiz() {
+        document.getElementById("result").classList.remove("visible");
+        ["q1","q2","q3","q4"].forEach(id => document.getElementById(id).value = "");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+</script>
+</body>
+</html>
