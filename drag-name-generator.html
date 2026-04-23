@@ -355,6 +355,27 @@
             line-height: 1.6;
         }
 
+        /* ── DOWNLOAD BUTTON ── */
+        .download-btn {
+            display: block;
+            margin: 0 auto 30px;
+            padding: 11px 28px;
+            background: transparent;
+            border: 1px solid rgba(255, 215, 0, 0.35);
+            border-radius: 50px;
+            color: #ffd700;
+            font-family: inherit;
+            font-size: 0.88rem;
+            font-style: italic;
+            cursor: pointer;
+            transition: background 0.2s, border-color 0.2s, color 0.2s;
+        }
+
+        .download-btn:hover {
+            background: rgba(255, 215, 0, 0.1);
+            border-color: #ffd700;
+        }
+
         /* ── DIVIDER ── */
         .divider {
             text-align: center;
@@ -477,6 +498,8 @@
                 Take the quiz again (my name couldn't possibly be that)
             </button>
         </div>
+
+        <button class="download-btn" onclick="downloadPage()">⬇ Download this quiz</button>
 
         <p class="disclaimer">
             No drag performers were consulted, bothered, or paid during the production of this quiz.<br>
@@ -643,6 +666,16 @@
                 setTimeout(() => el.remove(), 2400);
             }, i * 60);
         }
+    }
+
+    function downloadPage() {
+        const html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+        const blob = new Blob([html], { type: 'text/html' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'drag-name-generator.html';
+        a.click();
+        URL.revokeObjectURL(a.href);
     }
 
     function resetQuiz() {
